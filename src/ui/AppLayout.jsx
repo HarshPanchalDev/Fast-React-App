@@ -13,8 +13,8 @@ function AppLayout() {
 
       <Header />
 
-      <div className="overflow-scroll">
-        <main className="mx-auto max-w-3xl">
+      <div className="overflow-y-auto">
+        <main className="mx-auto max-w-5xl">
           <Outlet />
         </main>
       </div>

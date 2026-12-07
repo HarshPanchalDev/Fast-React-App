@@ -17,14 +17,14 @@ function Order() {
 
   const fetcher = useFetcher();
 
-  useEffect(function(){
-    if(!fetcher.data && fetcher.state==='idle') fetcher.load('/menu');
-   
-  },[fetcher])
+  useEffect(
+    function () {
+      if (!fetcher.data && fetcher.state === 'idle') fetcher.load('/menu');
+    },
+    [fetcher]
+  );
 
-  
-
-  // Everyone can search for all orders, so for privacy reasons we're gonna gonna exclude names or address, these are only for the restaurant staff
+  // Everyone can search for all orders, so for privacy reasons we're gonna exclude names or address, these are only for the restaurant staff
   const {
     id,
     status,
@@ -38,53 +38,74 @@ function Order() {
   const deliveryIn = calcMinutesLeft(estimatedDelivery);
 
   return (
-    <div className="space-y-8 px-4 py-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-semibold">Order #{id} status</h2>
+    <div className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="eyebrow">Order status</p>
+          <h2 className="page-title">
+            Order <span className="font-mono text-2xl sm:text-3xl">#{id}</span>
+          </h2>
+        </div>
 
-        <div className="space-x-2">
+        <div className="flex gap-2">
           {priority && (
-            <span className="rounded-full bg-red-500 px-3 py-1 text-sm font-semibold uppercase tracking-wide text-red-50">
-              Priority
+            <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-red-700">
+              ⚡ Priority
             </span>
           )}
-          <span className="rounded-full bg-green-500 px-3 py-1 text-sm font-semibold uppercase tracking-wide text-green-50">
+          <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-green-700">
             {status} order
           </span>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-stone-200 px-6 py-5">
-        <p className="font-medium">
-          {deliveryIn >= 0
-            ? `Only ${calcMinutesLeft(estimatedDelivery)} minutes left 😃`
-            : 'Order should have arrived'}
-        </p>
-        <p className="text-xs text-stone-500">
-          (Estimated delivery: {formatDate(estimatedDelivery)})
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-stone-900 px-6 py-5 text-white">
+        <div className="flex items-center gap-3">
+          <span className="text-3xl">{deliveryIn >= 0 ? '🛵' : '✅'}</span>
+          <p className="text-lg font-semibold">
+            {deliveryIn >= 0
+              ? `Only ${deliveryIn} minutes left`
+              : 'Order should have arrived'}
+          </p>
+        </div>
+        <p className="text-xs text-stone-400">
+          Estimated delivery: {formatDate(estimatedDelivery)}
         </p>
       </div>
 
-      <ul className="dive-stone-200 divide-y border-b border-t">
+      <ul className="card divide-y divide-stone-100 px-5">
         {cart.map((item) => (
-          <OrderItem item={item} key={item.pizzaId} isLoadingIngredients={fetcher.state === 'loading'} 
-          ingredients={fetcher?.data?.find((el)=>el.id===item.pizzaId)?.ingredients ?? []}/>
+          <OrderItem
+            item={item}
+            key={item.pizzaId}
+            isLoadingIngredients={fetcher.state === 'loading'}
+            ingredients={
+              fetcher?.data?.find((el) => el.id === item.pizzaId)
+                ?.ingredients ?? []
+            }
+          />
         ))}
       </ul>
 
-      <div className="space-y-2 bg-stone-200 px-6 py-5">
-        <p className="text-sm font-medium text-stone-600">
-          Price pizza: {formatCurrency(orderPrice)}
-        </p>
+      <div className="card space-y-2 p-5">
+        <div className="flex justify-between text-sm text-stone-500">
+          <span>Pizzas</span>
+          <span className="font-mono">{formatCurrency(orderPrice)}</span>
+        </div>
         {priority && (
-          <p className="text-sm font-medium text-stone-600">
-            Price priority: {formatCurrency(priorityPrice)}
-          </p>
+          <div className="flex justify-between text-sm text-stone-500">
+            <span>Priority</span>
+            <span className="font-mono">{formatCurrency(priorityPrice)}</span>
+          </div>
         )}
-        <p className="font-bold">
-          To pay on delivery: {formatCurrency(orderPrice + priorityPrice)}
-        </p>
+        <div className="flex justify-between border-t border-stone-100 pt-3 font-bold text-stone-800">
+          <span>To pay on delivery</span>
+          <span className="font-mono text-lg">
+            {formatCurrency(orderPrice + priorityPrice)}
+          </span>
+        </div>
       </div>
+
       {!priority && <UpdateOrder order={order} />}
     </div>
   );
