@@ -1,8 +1,8 @@
-# 🍕 Fast React Shop
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/b4a0782a-200f-4fab-95cc-f3863aa763ab" /># 🍕 Fast React Shop
 
 A modern pizza ordering application built with **React 19**, **React Router 7**, **Redux Toolkit**, **Vite**, and **Tailwind CSS**. Users can browse pizzas, manage their cart, place orders, and track existing orders using unique order IDs.
 
-* site is live at🚀 https://developerharshpanchal.github.io/Fast-React-App/
+* site is live at🚀 https://harshpanchaldev.github.io/Fast-React-App/
 ---
 
 ## ✨ Features
