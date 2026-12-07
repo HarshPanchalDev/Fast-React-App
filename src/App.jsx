@@ -45,7 +45,7 @@ const router = createBrowserRouter([
     ],
   },
 ], {
-    basename: "/Fast-React-App",
+    basename: import.meta.env.BASE_URL,
   });
 
 function App() {
