@@ -20,7 +20,7 @@ function CreateUser() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="card mx-auto max-w-md p-6 text-left shadow-xl shadow-stone-200/60 sm:p-8"
+      className="card mx-auto max-w-md p-6 lg:mx-0 text-left shadow-xl shadow-stone-200/60 sm:p-8"
     >
       <p className="font-semibold text-stone-800 sm:text-lg">
         👋 Welcome! Let&apos;s start with your name

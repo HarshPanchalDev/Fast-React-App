@@ -16,6 +16,17 @@ export default {
       height: {
         screen: '100dvh',
       },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-14px)' },
+        },
+      },
+      animation: {
+        float: 'float 6s ease-in-out infinite',
+        'float-slow': 'float 8s ease-in-out infinite',
+        'spin-slow': 'spin 60s linear infinite',
+      },
     },
   },
   plugins: [],

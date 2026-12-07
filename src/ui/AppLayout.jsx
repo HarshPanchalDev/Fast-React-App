@@ -14,7 +14,7 @@ function AppLayout() {
       <Header />
 
       <div className="overflow-y-auto">
-        <main className="mx-auto max-w-5xl">
+        <main className="mx-auto max-w-6xl">
           <Outlet />
         </main>
       </div>

@@ -11,7 +11,7 @@ function CartOverview() {
 
   return (
     <div className="bg-stone-900 text-stone-100">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         <p className="flex items-center gap-3 text-sm sm:text-base">
           <span className="flex h-8 min-w-8 items-center justify-center rounded-full bg-yellow-400 px-2 text-sm font-bold text-stone-900">
             {totalCartQuantity}
